@@ -11,7 +11,8 @@
     "test": "node --test test/layout.test.js",
     "smoke": "npm run assets && electron test/smoke.js",
     "dist:win": "npm run assets && electron-builder --win nsis --x64 --publish never",
-    "dist:mac": "npm run assets && electron-builder --mac dmg --arm64 --x64 --publish never"
+    "dist:mac": "npm run assets && electron-builder --mac dmg --arm64 --x64 --publish never",
+    "dist:mac-universal": "npm run assets && electron-builder --mac dmg --universal --publish never"
   },
   "author": "muqinglang",
   "license": "UNLICENSED",

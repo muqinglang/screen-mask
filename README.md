@@ -7,7 +7,7 @@ Windows 和 macOS 上的桌面遮挡条。把它拖到屏幕上的文字区域�
 ## 开始使用
 
 1. 打开 [GitHub Actions](https://github.com/muqinglang/screen-mask/actions/workflows/build.yml)，选择最近一次成功的构建，在 **Artifacts** 下载对应的压缩包。下载构建产物需要登录 GitHub。
-2. Windows x64 解压 `Screen-Mask-win`，运行 EXE 安装程序。Mac 解压 `Screen-Mask-mac`，Apple 芯片选 arm64，Intel 芯片选 x64，打开 DMG 后将应用拖入「应用程序」。
+2. Windows x64 解压 `Screen-Mask-win`，运行 EXE 安装程序。Mac 可下载 `Screen-Mask-mac-universal` 通用版，解压并打开 DMG 后将应用拖入「应用程序」。也可以下载 `Screen-Mask-mac`，Apple 芯片选 arm64，Intel 芯片选 x64。
 3. 启动后，拖动黑条空白处调整位置，拖动边缘或四角改变大小。鼠标移入可改颜色、不透明度或添加另一条。很窄的遮挡条可右键打开菜单。
 4. 按下锁定快捷键后，鼠标点击会穿过全部遮挡条。再次按下即可编辑。需要核对原文时使用「临时查看」，3 秒后自动恢复，再按一次可提前恢复。
 
@@ -40,6 +40,6 @@ npm start
 
 单元测试覆盖缩放、屏幕坐标和布局恢复。`npm run smoke` 需要图形桌面，在独立的临时用户目录中创建真实窗口，检查工具栏、颜色、透明度、多窗口、锁定、显示与保存。测试会短暂显示遮挡条。
 
-在 Windows 上用 `npm run dist:win` 构建 x64 安装包。在 macOS 上用 `npm run dist:mac` 构建两种架构的 DMG。产物位于 `dist/`。推送应用代码到 main 后会在 GitHub Actions 分别测试和构建，不会自动发布 Release。
+在 Windows 上用 `npm run dist:win` 构建 x64 安装包。在 macOS 上用 `npm run dist:mac` 分别构建两种架构的 DMG，或用 `npm run dist:mac-universal` 构建通用版。产物位于 `dist/`。推送应用代码到 main 后，GitHub Actions 会在 Windows、Apple 芯片 Mac 和 Intel Mac 分别运行测试和构建，不会自动发布 Release。
 
 工具栏和应用图标基于 [Phosphor Icons](https://phosphoricons.com/)，其 MIT 许可随应用打包。

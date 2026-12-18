@@ -24,6 +24,9 @@ jobs:
           - os: macos-latest
             target: mac
             files: dist/*.dmg
+          - os: macos-15-intel
+            target: mac-universal
+            files: dist/*-universal.dmg
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -39,10 +42,15 @@ jobs:
         timeout-minutes: 4
       - run: npm run dist:${{ matrix.target }}
       - name: Verify macOS packages
-        if: matrix.target == 'mac'
+        if: runner.os == 'macOS'
         run: |
-          test -f dist/Screen-Mask-*-arm64.dmg
-          test -f dist/Screen-Mask-*-x64.dmg
+          if [[ "${{ matrix.target }}" == "mac-universal" ]]; then
+            test -f dist/Screen-Mask-*-universal.dmg
+            lipo "dist/mac-universal/Screen Mask.app/Contents/MacOS/Screen Mask" -verify_arch arm64 x86_64
+          else
+            test -f dist/Screen-Mask-*-arm64.dmg
+            test -f dist/Screen-Mask-*-x64.dmg
+          fi
           for file in dist/*.dmg; do hdiutil verify "$file"; done
       - uses: actions/upload-artifact@v4
         with:
