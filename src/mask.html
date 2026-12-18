@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Screen Mask</title>
+  <link rel="stylesheet" href="mask.css">
+  <script defer src="mask.js"></script>
+</head>
+<body>
+  <div id="shade"></div>
+  <div id="edges" aria-hidden="true"></div>
+  <div id="tools" role="group" aria-label="遮挡条设置">
+    <span class="grip" title="按住拖动，边缘可调整大小"><img src="../generated/dots-six-vertical.svg" alt=""></span>
+    <span class="brand">Screen Mask</span>
+    <div class="colors" role="group" aria-label="遮挡颜色">
+      <button data-color="#000000" title="黑色" aria-label="黑色"></button>
+      <button data-color="#ffffff" title="白色" aria-label="白色"></button>
+      <label title="自定义颜色"><input id="color" aria-label="自定义颜色" type="color"></label>
+    </div>
+    <label class="opacity" title="不透明度">
+      <input id="alpha" type="range" min="0" max="100" aria-label="不透明度">
+      <output for="alpha" id="percent"></output>
+    </label>
+    <div class="actions">
+      <button data-action="add" aria-label="新增遮挡条"><img src="../generated/plus.svg" alt=""></button>
+      <button data-action="hide" aria-label="隐藏全部"><img src="../generated/eye-slash.svg" alt=""></button>
+      <button data-action="lock" aria-label="锁定全部并让鼠标穿透"><img src="../generated/lock.svg" alt=""></button>
+      <button data-action="remove" aria-label="移除此条"><img src="../generated/trash.svg" alt=""></button>
+    </div>
+    <button data-action="menu" aria-label="更多选项"><img src="../generated/dots-three.svg" alt=""></button>
+  </div>
+  <div id="hint"></div>
+</body>
+</html>

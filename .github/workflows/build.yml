@@ -1,0 +1,51 @@
+name: Screen Mask builds
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Test and package ${{ matrix.target }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+            files: dist/*.exe
+          - os: macos-latest
+            target: mac
+            files: dist/*.dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run smoke
+        timeout-minutes: 4
+      - run: npm run dist:${{ matrix.target }}
+      - name: Verify macOS packages
+        if: matrix.target == 'mac'
+        run: |
+          test -f dist/Screen-Mask-*-arm64.dmg
+          test -f dist/Screen-Mask-*-x64.dmg
+          for file in dist/*.dmg; do hdiutil verify "$file"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Screen-Mask-${{ matrix.target }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error

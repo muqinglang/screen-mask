@@ -1,0 +1,39 @@
+{
+  "name": "screen-mask",
+  "version": "0.1.0",
+  "private": true,
+  "productName": "Screen Mask",
+  "description": "Movable click-through screen masks for listening practice",
+  "main": "src/main.js",
+  "scripts": {
+    "assets": "node scripts/assets.js",
+    "start": "npm run assets && electron .",
+    "test": "node --test test/layout.test.js",
+    "smoke": "npm run assets && electron test/smoke.js",
+    "dist:win": "npm run assets && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run assets && electron-builder --mac dmg --arm64 --x64 --publish never"
+  },
+  "author": "muqinglang",
+  "license": "UNLICENSED",
+  "build": {
+    "appId": "com.muqinglang.screenmask",
+    "files": ["src/**", "generated/**"],
+    "artifactName": "Screen-Mask-${version}-${arch}.${ext}",
+    "npmRebuild": false,
+    "win": { "icon": "generated/icon.png" },
+    "mac": {
+      "icon": "generated/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.utilities",
+      "extendInfo": { "LSUIElement": true }
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}
